@@ -48,7 +48,9 @@ const Footer = () => {
       <p className="pt-4 text-center text-xs md:text-sm pb-5">
         <span style={{ color: "red" }}>Copyright 2027 ©</span>
         <a href="/">
-          <span style={{ color: "purple" }}> GreatSkills</span>
+          <span style={{ color: "purple", fontWeight: "bold" }}>
+            GreatSkills
+          </span>
         </a>
         <span style={{ color: "red" }}>. All Right Reserved.</span>
       </p>
