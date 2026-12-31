@@ -1,4 +1,5 @@
 import { XIcon } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 interface CoursePreviewModalProps {
   previewVideo: { title: string; videoUrl: string } | null;
@@ -9,9 +10,31 @@ const CoursePreviewModal = ({
   previewVideo,
   onClose,
 }: CoursePreviewModalProps) => {
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!previewVideo) {
+      return;
+    }
+    const prev = (document.activeElement as HTMLElement) || null;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    };
+
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      prev?.focus();
+    };
+  }, [previewVideo, onClose]);
+
   if (!previewVideo) {
     return null;
   }
+
   return (
     // overlay
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-secondary/60">

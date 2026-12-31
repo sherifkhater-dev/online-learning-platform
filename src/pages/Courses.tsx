@@ -1,9 +1,9 @@
 import { useEffect, useState, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { DUMMY_COURSES, DUMMY_USER } from "../assets/assets";
-import type { CourseData } from "../components/courseCard";
+import type { CourseData } from "../components/CourseCard";
 import { SearchIcon, BookOpenIcon } from "lucide-react";
-import CourseCard from "../components/courseCard";
+import CourseCard from "../components/CourseCard";
 
 const Courses = () => {
   const user = { user: DUMMY_USER as any };
@@ -31,16 +31,36 @@ const Courses = () => {
     return ["All", ...Array.from(set)];
   }, [allCourses]);
 
+  // filtering
   useEffect(() => {
     const fetchCourses = async () => {
-      setTimeout(() => {
-        setCoursesFilter(DUMMY_COURSES as any);
-        setLoading(false);
-      }, 500);
+      // filtering logic
+      const filtered = allCourses.filter((course) => {
+        const matchesCategory =
+          category === "All" || course.category === category;
+
+        const searchTerm = search.trim().toLowerCase();
+
+        const matchesSearch =
+          !searchTerm ||
+          [
+            course.title,
+            course.description,
+            course.category,
+            course.instructorName,
+          ].some((value) => {
+            return value?.toLowerCase().includes(searchTerm);
+          });
+
+        return matchesCategory && matchesSearch;
+      });
+
+      setCoursesFilter(filtered);
+      setLoading(false);
     };
 
     fetchCourses();
-  }, [search, category]);
+  }, [search, category, allCourses]);
 
   const handleReset = () => {
     setSearch("");
@@ -62,7 +82,7 @@ const Courses = () => {
       {/* -----Filter & courses---- */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         {/* search */}
-        <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between mb-5 max-w-md">
+        <div className="relative flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between mb-5 max-w-md">
           <SearchIcon className="size-4 absolute left-3 top-2.5 text-secondary/45" />
           <input
             type="text"

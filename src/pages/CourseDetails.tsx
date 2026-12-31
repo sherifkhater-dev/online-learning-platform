@@ -25,13 +25,13 @@ const CourseDetails = () => {
   //fetch course
   useEffect(() => {
     const fetchCourse = async () => {
-      setCourse(DUMMY_COURSES.filter((c) => c._id === id)[0]);
+      setCourse(DUMMY_COURSES.find((c) => c._id === id) || null);
       setLoading(false);
     };
     if (id) {
       fetchCourse();
     }
-  }, [id, user]);
+  }, [id]);
 
   const handleEnroll = async () => {
     if (!user) {
@@ -66,7 +66,7 @@ const CourseDetails = () => {
           Course Not Found
         </h2>
         <Link
-          to={"/"}
+          to={"/courses"}
           className="text-[20px] font-bold hover:underline text-primary"
         >
           Back To Catalog
@@ -84,7 +84,7 @@ const CourseDetails = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <Link
             to={"/courses"}
-            className="inline-flex items-center gap-1-5 text-xs font-medium text-secondary/65 hover:text-secondary transition"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-secondary/65 hover:text-secondary transition"
           >
             <ArrowLeftIcon className="w-3.5 h-3.5" />
             Back To Courses
