@@ -23,7 +23,7 @@ const Footer = () => {
             <h2 className="font-semibold mb-5 text-gray-800">Company</h2>
             <ul className="text-sm space-y-2">
               <li>
-                <a href="#">Home</a>
+                <Link to="/">Home</Link>
               </li>
               <li>
                 <a href="#">About us</a>
@@ -39,19 +39,19 @@ const Footer = () => {
           <div>
             <h2 className="font-semibold mb-5 text-gray-800">Get in touch</h2>
             <div className="text-sm space-y-2">
-              <p>+1-212-456-7890</p>
-              <p>contact@example.com</p>
+              <p>+2-111-111-1111</p>
+              <p>sherift911@gmail.com</p>
             </div>
           </div>
         </div>
       </div>
       <p className="pt-4 text-center text-xs md:text-sm pb-5">
         <span style={{ color: "red" }}>Copyright 2027 ©</span>
-        <a href="/">
+        <Link to="/">
           <span style={{ color: "purple", fontWeight: "bold" }}>
             GreatSkills
           </span>
-        </a>
+        </Link>
         <span style={{ color: "red" }}>. All Right Reserved.</span>
       </p>
     </footer>

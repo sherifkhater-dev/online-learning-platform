@@ -20,8 +20,8 @@ html {
 }
 
 ::selection {
-  background-color: #ecfdf5;
-  color: #065f46;
+  background-color: rgba(233, 161, 233, 0.212);
+  color: purple;
 }
 
 body {
