@@ -161,7 +161,7 @@ const CoursePlayer = () => {
           onClick={() => setSidebarOpen(true)}
           className="btn-lessons-toggle"
         >
-          <ListVideoIcon className="w-3.5 h-3.5" />
+          <ListVideoIcon className="w-3.5 h-3.5 fill-red-600" />
           <span>
             lessons ({currentLectureIndex + 1})/{totalLectures}
           </span>
