@@ -106,9 +106,19 @@ const CoursePlayer = () => {
   }
 
   const handleToggleCompletion = () => {
-    if (activeLecture) {
+    if (!activeLecture) {
       return;
     }
+
+    setComletedLectures((prev) => {
+      if (prev.includes(activeLecture._id)) {
+        return prev.filter((id) => {
+          return id !== activeLecture._id;
+        });
+      } else {
+        return [...prev, activeLecture._id];
+      }
+    });
   };
   //------------
   if (loading) {
@@ -147,7 +157,10 @@ const CoursePlayer = () => {
         <span className="text-sm font-medium text-secondary/80 truncate max-w-55">
           {course.title}
         </span>
-        <button>
+        <button
+          onClick={() => setSidebarOpen(true)}
+          className="btn-lessons-toggle"
+        >
           <ListVideoIcon className="w-3.5 h-3.5" />
           <span>
             lessons ({currentLectureIndex + 1})/{totalLectures}
